@@ -3,7 +3,7 @@
 **QGIS Spatio-Temporal LULC Prediction & Spatial Policy Plugin**
 Geospatial and Disaster Research Center (GDRC) · *Design by Irland Fardani @2026*
 
-Versi saat ini: **0.10.2** · Bahasa bawaan antarmuka: **Inggris** (Indonesia dapat dipilih di header) · QGIS 3.28 s.d. 4.x (utama: QGIS 3.40 LTR) · Lisensi GNU GPL v2+ · [English README](README.md)
+Versi saat ini: **0.10.3** · Bahasa bawaan antarmuka: **Inggris** (Indonesia dapat dipilih di header) · QGIS 3.28 s.d. 4.x (utama: QGIS 3.40 LTR) · Lisensi GNU GPL v2+ · [English README](README.md)
 
 ---
 
@@ -11,7 +11,7 @@ Versi saat ini: **0.10.2** · Bahasa bawaan antarmuka: **Inggris** (Indonesia da
 
 ### A. Pengguna (ZIP)
 1. Buka QGIS 3.40 → **Plugins → Manage and Install Plugins → Install from ZIP**.
-2. Pilih `dist/gdrc_landuse_sim-0.10.2.zip` → **Install Plugin**.
+2. Pilih `dist/gdrc_landuse_sim-0.10.3.zip` → **Install Plugin**.
 3. Centang **GDRC Landuse/Landcover Prediction** di tab *Installed*. Ikon GDRC muncul di toolbar dan di menu **Raster → GDRC Landuse/Landcover Prediction**.
 
 ### B. Pengembang (kode langsung dari folder repositori)
@@ -99,7 +99,7 @@ python -m pip install --user pytest mock
 python -m pytest tests -q
 ```
 
-Status 0.10.2: **89 tes lulus** di QGIS 3.34 (Qt 5) dan QGIS 4.4 (Qt 6), Linux offscreen, termasuk alur GUI lengkap dari data sampai laporan.
+Status 0.10.3: **89 tes lulus** di QGIS 3.34 (Qt 5) dan QGIS 4.4 (Qt 6), Linux offscreen, termasuk alur GUI lengkap dari data sampai laporan.
 Pembelajar bawaan dibandingkan dengan scikit-learn, dan Kappa serta AUC dicocokkan dengan perhitungan scikit-learn.
 
 v0.9.0 sudah dijalankan di Windows dengan data Jatisrono, termasuk unduhan OSM dan narasi AI (Gemini). Belum diuji: v0.10.x di Windows,
@@ -119,6 +119,7 @@ Membuat ZIP: `python scripts/make_zip.py` → `dist/`.
 | v0.10.0 | Matriks konversi kembali 0/1, tombol Berikutnya antartab, kotak perintah untuk narasi AI ✔ |
 | v0.10.1 | Logo PWK Unisba di panel, jendela Tentang, peta, animasi, dan laporan ✔ |
 | v0.10.2 | Persiapan portal plugin QGIS: pemindai keamanan bersih, tautan, README Inggris, lulus tes di QGIS 4.4 ✔ |
+| v0.10.3 | Enum bergaya lama dihapus supaya lolos pemeriksaan Qt6 portal ✔ |
 | v0.10.x | Uji lapangan dengan data nyata di Windows, perbaikan temuan, percepatan |
 | v1.0 | Rilis ke QGIS Plugin Repository |
 

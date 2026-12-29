@@ -6,7 +6,7 @@ A QGIS plugin that predicts future land use/land cover from historical maps with
 
 Developed by the Geospatial and Disaster Research Center (GDRC) and the Urban and Regional Planning Study Programme (PWK), Universitas Islam Bandung, Indonesia. *Design by Irland Fardani @2026*
 
-Version **0.10.2** (experimental) · QGIS 3.28 to 4.x · Interface in English and Indonesian · GNU GPL v2 or later · [Panduan bahasa Indonesia](README_id.md)
+Version **0.10.3** (experimental) · QGIS 3.28 to 4.x · Interface in English and Indonesian · GNU GPL v2 or later · [Panduan bahasa Indonesia](README_id.md)
 
 ![Plugin panel](docs/images/panel.png)
 
