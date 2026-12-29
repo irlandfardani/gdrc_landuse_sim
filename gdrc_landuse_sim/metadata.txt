@@ -1,0 +1,86 @@
+[general]
+name=GDRC Landuse/Landcover Prediction
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+description=Spatio-temporal land use/land cover prediction (Markov Chain, Cellular Automata, Machine Learning) and spatial policy evaluation.
+about=Predicts future land use/land cover from two or more historical maps using Markov Chain, Cellular Automata and Machine Learning, and compares policy scenarios.
+    Features: change analysis and Markov transition matrix, driving factors and area constraints, multi-criteria or machine learning potential maps, calibration with accuracy assessment, policy scenarios (BAU, Moderate, Optimistic, Pessimistic or your own), conformity with the spatial plan (RTRW), hazard zone evaluation, charts, tables, animations and a Word/Markdown report. Interface in English and Indonesian.
+    Dependencies: the core uses only numpy, GDAL, matplotlib, scipy and Pillow, which the QGIS installer for Windows includes; on Linux install them from your distribution if one is missing. Optional Python libraries: python-docx (Word report), openpyxl (Excel tables), earthengine-api (Google Earth Engine download), scikit-learn and xgboost (more machine learning options). Install them from the About window of the plugin or in the OSGeo4W Shell: python -m pip install --user python-docx openpyxl
+    Accounts: the plugin works offline with your own maps. Downloading from Google Earth Engine needs your own Google Cloud project. The optional AI narrative (Claude, Gemini or ChatGPT) needs your own API key and sends only aggregate numbers, names and your instructions.
+    Developed by the Geospatial and Disaster Research Center (GDRC) and PWK Universitas Islam Bandung. Design by Irland Fardani @2026.
+version=0.10.2
+author=Irland Fardani - Geospatial and Disaster Research Center (GDRC)
+email=irland.fardani@unisba.ac.id
+homepage=https://github.com/irlandfardani/gdrc_landuse_sim
+tracker=https://github.com/irlandfardani/gdrc_landuse_sim/issues
+repository=https://github.com/irlandfardani/gdrc_landuse_sim
+category=Raster
+icon=resources/icon.png
+tags=land use, land cover, LULC, prediction, simulation, markov, cellular automata, CA-Markov, machine learning, scenario, spatial planning, RTRW, disaster
+experimental=True
+deprecated=False
+hasProcessingProvider=no
+server=False
+changelog=0.10.2 (2026-12-29)
+    * First version prepared for the QGIS plugin repository; all automated tests pass on QGIS 3.34 and QGIS 4.4 (Linux)
+    * Downloads and AI requests accept https addresses only
+    * Errors that were ignored silently are now written to the log
+    * English README, licence file and issue tracker
+    0.10.1 (2026-12-28)
+    * PWK Unisba logo next to the GDRC logo in the panel header, the About window, maps, animations and the Word report
+    0.10.0 (2026-12-28)
+    * Class conversion matrix (Tab 2) is back to 0 and 1 (0 = forbidden, 1 = allowed) and no longer depends on Tab 1; double-click a cell or type 0/1 to change it
+    * Projects from 0.8-0.9: bans are kept, manually entered probabilities are no longer used (a message says so)
+    * Back and Next buttons below the tabs; Next is available once the requirement of the open tab is met, and the missing step is shown next to it
+    * AI narrative (Tab 6): instruction box for focus, depth, length, tone and extra topics, saved with the project; bullets and sub-headings are supported in the report
+    * Numbers taken from your instructions are reported separately by the number checker; a cut-off AI answer is kept and reported
+    0.9.0 (2026-12-27)
+    * Animation maker (Tab 5): choose the years from the first map to the last predicted year, delay time (global or per year), loop count, crossfade, title and image width, with a live preview
+    * Output as animated GIF, animated PNG (APNG), animated WebP, one PNG per year, or a PNG sheet with all years
+    * Maps of other years can be added to the animation
+    * Animation frames show the year in large type; class colours in GIF files match the legend exactly
+    0.8.0 (2026-12-27)
+    * Class conversion matrix (Tab 2) now holds transition probabilities: defaults come from the change analysis on Tab 1 and every value can be edited
+    * Edited values change the simulated quantity of change; the diagonal adjusts so that each row adds up to 1; 0 forbids a change; clearing a cell restores the Tab 1 value
+    * Previously values between 0 and 1 had no effect with stepwise (MOLA) allocation
+    * Calibration keeps the probabilities of its own training period and applies only the bans, so edited assumptions cannot influence the validation
+    * The matrix used is written to the simulation tables and, when edited, to the report as an assumption
+    0.7.1 (2026-12-27)
+    * OpenStreetMap downloads now follow the land cover map on Tab 1; the download window shows how much of that map the selected area covers
+    * OSM layers downloaded for a different area are rejected with instructions instead of failing with "no features" or giving wrong distances
+    * Distance factors take features outside the map into account however far away they are (previously limited to 200 cells)
+    * Downloading OSM again works while the old layer is open in QGIS, keeps factor names and weights, removes factors that are now empty and marks the old calibration as outdated
+    * Earth Engine download warns when the study area does not cover the map on Tab 1
+    0.7.0 (2026-12-27)
+    * Spatial CA-Markov simulation: driving factors (static and dynamic), fuzzy standardization, WLC/AHP, hard/soft constraints, class conversion matrix, stepwise (MOLA) or roulette (FLUS) allocation, Trend/Target/Hybrid demand, maps per interval and GIF animation
+    * Calibration gate: temporal validation with T0 or spatial hold-out, Figure of Merit, Quantity/Allocation Disagreement, Kappa family, fuzzy similarity, ROC-AUC, parameter search
+    * Machine learning potential maps: Random Forest, MLP, logistic regression with a built-in engine (no scikit-learn needed), plus HistGB and XGBoost when available; spatial block cross-validation, permutation importance, Cramer's V, VIF, Monte Carlo uncertainty
+    * Policy scenarios (BAU, Moderate, Optimistic, Pessimistic, custom), growth attractors, spatial plan conformity, hazard exposure, landscape metrics
+    * Download of land cover and driving factors from Google Earth Engine (own Cloud project) and OpenStreetMap
+    * Four-part report (Word and Markdown) with method references, optional AI narrative (Claude, Gemini, ChatGPT) with number check, standalone ML for comparison (Mode B)
+    * Library installer keeps the numpy and scipy versions shipped with QGIS
+    0.1.4 (2026-11-30)
+    * Language selector is now EN | ID toggle buttons (the drop-down popup was white on white in some themes)
+    * Library check shows the full traceback, Python environment and sys.path, with a "Copy Error Details" button
+    * Esri 10m Annual Land Cover preset uses remapped values 1-9 with GDRC colours (Water, Trees, Flooded Vegetation, Crops, Built Area, Bare Ground, Snow/Ice, Clouds, Rangeland); separate preset maps original Esri values 1-11 to the same scheme
+    * Preset codes are no longer renumbered; very light class colours get a grey outline in charts
+    0.1.3 (2026-11-30)
+    * Library check distinguishes "missing" from "installed but failed to load" and shows the error (e.g. missing vcomp140.dll for scikit-learn/xgboost) with the fix
+    * Legend: Source (original raster code) and Include columns; classes are reclassified to sequential codes
+    * Esri 10m Annual Land Cover preset coded 1..N in order; Snow/Ice and Clouds placed last and excluded from the calculation by default (also Dynamic World/ESA snow); new Esri 2020 (v1, 10 classes) preset
+    * Excluded classes are masked like NoData and their area is reported
+    * Colourful charts: distinct vivid colour per year, warm colour scale for the transition matrix
+    0.1.2 (2026-11-30)
+    * About dialog shows which Python QGIS uses and explains that libraries installed in another Python are not visible
+    * New "Install into QGIS Python" button (pip --user via QProcess) and "Copy Command" button
+    0.1.1 (2026-11-30)
+    * Renamed to "GDRC Landuse/Landcover Prediction"
+    * English is now the default language for the interface, messages, charts, tables and file names (Indonesian remains selectable)
+    0.1.0 (2026-11-30)
+    * Foundation release: dock with GDRC blue theme, 6-tab wizard, Indonesian/English UI
+    * Tab 1: T0/T1/T2 land cover input, spatial alignment check & automatic harmonization (UTM when geographic)
+    * Class legend editor with presets (Esri 10m LULC, Dynamic World, ESA WorldCover)
+    * Historical change analysis: area per class, cross-tabulation, gain/loss/swap, Markov transition matrix
+    * Tab 4: non-spatial Markov quantity projection to any target year and interval
+    * Charts (matplotlib 300 dpi), CSV/XLSX tables, styled GeoTIFF loaded into QGIS
+    * Project save/load (.gdrcproj)
