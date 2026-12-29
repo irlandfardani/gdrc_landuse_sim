@@ -27,7 +27,6 @@ def raster_layer_filter():
     return _first(
         lambda: Qgis.LayerFilter.RasterLayer,
         lambda: QgsMapLayerProxyModel.Filter.RasterLayer,
-        lambda: QgsMapLayerProxyModel.RasterLayer,
     )
 
 
@@ -35,7 +34,6 @@ def polygon_layer_filter():
     return _first(
         lambda: Qgis.LayerFilter.PolygonLayer,
         lambda: QgsMapLayerProxyModel.Filter.PolygonLayer,
-        lambda: QgsMapLayerProxyModel.PolygonLayer,
     )
 
 
@@ -43,7 +41,6 @@ def vector_layer_filter():
     return _first(
         lambda: Qgis.LayerFilter.VectorLayer,
         lambda: QgsMapLayerProxyModel.Filter.VectorLayer,
-        lambda: QgsMapLayerProxyModel.VectorLayer,
     )
 
 
@@ -51,7 +48,6 @@ def raster_or_vector_filter():
     return _first(
         lambda: Qgis.LayerFilter.RasterLayer | Qgis.LayerFilter.VectorLayer,
         lambda: QgsMapLayerProxyModel.Filter.RasterLayer | QgsMapLayerProxyModel.Filter.VectorLayer,
-        lambda: QgsMapLayerProxyModel.RasterLayer | QgsMapLayerProxyModel.VectorLayer,
     )
 
 
@@ -63,14 +59,11 @@ def geometry_type(name: str):
 
 
 def file_widget_get_directory():
-    return _first(lambda: QgsFileWidget.StorageMode.GetDirectory, lambda: QgsFileWidget.GetDirectory)
+    return QgsFileWidget.StorageMode.GetDirectory
 
 
 def crs_not_set_option():
-    return _first(
-        lambda: QgsProjectionSelectionWidget.CrsOption.CrsNotSet,
-        lambda: QgsProjectionSelectionWidget.CrsNotSet,
-    )
+    return QgsProjectionSelectionWidget.CrsOption.CrsNotSet
 
 
 def msg_level(name: str):

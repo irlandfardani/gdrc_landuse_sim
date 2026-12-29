@@ -4,7 +4,7 @@ Geospatial and Disaster Research Center (GDRC).
 Design by Irland Fardani @2026.
 """
 
-__version__ = "0.10.2"
+__version__ = "0.10.3"
 
 
 def classFactory(iface):  # noqa: N802 (nama wajib dari QGIS)

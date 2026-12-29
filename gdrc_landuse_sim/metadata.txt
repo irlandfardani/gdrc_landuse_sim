@@ -8,7 +8,7 @@ about=Predicts future land use/land cover from two or more historical maps using
     Dependencies: the core uses only numpy, GDAL, matplotlib, scipy and Pillow, which the QGIS installer for Windows includes; on Linux install them from your distribution if one is missing. Optional Python libraries: python-docx (Word report), openpyxl (Excel tables), earthengine-api (Google Earth Engine download), scikit-learn and xgboost (more machine learning options). Install them from the About window of the plugin or in the OSGeo4W Shell: python -m pip install --user python-docx openpyxl
     Accounts: the plugin works offline with your own maps. Downloading from Google Earth Engine needs your own Google Cloud project. The optional AI narrative (Claude, Gemini or ChatGPT) needs your own API key and sends only aggregate numbers, names and your instructions.
     Developed by the Geospatial and Disaster Research Center (GDRC) and PWK Universitas Islam Bandung. Design by Irland Fardani @2026.
-version=0.10.2
+version=0.10.3
 author=Irland Fardani - Geospatial and Disaster Research Center (GDRC)
 email=irland.fardani@unisba.ac.id
 homepage=https://github.com/irlandfardani/gdrc_landuse_sim
@@ -21,7 +21,9 @@ experimental=True
 deprecated=False
 hasProcessingProvider=no
 server=False
-changelog=0.10.2 (2026-12-29)
+changelog=0.10.3 (2026-12-29)
+    * Removed old-style enum fallbacks that the Qt6 check of the plugin repository reported; no change in features or results
+    0.10.2 (2026-12-29)
     * First version prepared for the QGIS plugin repository; all automated tests pass on QGIS 3.34 and QGIS 4.4 (Linux)
     * Downloads and AI requests accept https addresses only
     * Errors that were ignored silently are now written to the log
