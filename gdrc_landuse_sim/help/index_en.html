@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GDRC Landuse/Landcover Prediction</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #F4F7FB; color: #1F2933; margin: 0; line-height: 1.5; }
+  header { background: #0F294A; color: #fff; padding: 18px 28px; display: flex; align-items: center; gap: 16px; }
+  header img { height: 56px; } header h1 { margin: 0; font-size: 22px; } header p { margin: 2px 0 0; color: #C9D6E8; font-size: 13px; }
+  main { max-width: 900px; margin: 20px auto; padding: 0 20px 40px; }
+  section { background: #fff; border: 1px solid #D0D7DE; border-radius: 8px; padding: 14px 20px; margin-bottom: 14px; }
+  h2 { color: #0F294A; font-size: 17px; margin: 4px 0 8px; } h3 { color: #1E56A0; font-size: 14.5px; margin: 14px 0 4px; }
+  code { background: #EAF1FA; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; } th { background: #0F294A; color: #fff; text-align: left; } th, td { padding: 5px 8px; border-bottom: 1px solid #D0D7DE; vertical-align: top; }
+  footer { text-align: center; color: #0F294A; font-style: italic; font-weight: 600; padding: 12px; }
+</style>
+</head>
+<body>
+<header><img src="../resources/logo_badge.png" alt="GDRC"><div><h1>GDRC Landuse/Landcover Prediction</h1><p>User guide</p></div></header>
+<main>
+<section>
+<h2>Quick workflow</h2>
+<ol><li><b>Tab 1 Data.</b> Select the T1 and T2 maps (required) and T0 (recommended), set years, legend and output folder, then <i>Run Change Analysis</i>. No maps yet? Click <i>Download from Earth Engine</i>.</li><li><b>Tab 2 Factors.</b> Add driving factors, area constraints, the conversion matrix, and the spatial plan and hazard zones if you have them.</li><li><b>Tab 3 Model.</b> Choose how potential maps are made, then <i>Run Calibration</i>. Review the result and choose to continue.</li><li><b>Tab 4 Simulation.</b> Set the target year and scenarios, then <i>Run Simulation</i>.</li><li><b>Tab 5 Results.</b> View maps, charts, tables and the GIF animation.</li><li><b>Tab 6 Report.</b> Create the Word and Markdown report.</li></ol><p>The <i>Next</i> button at the bottom is available once the requirement of the open tab is met; anything missing is written next to it. You can still click the tab titles at any time.</p><p>For a quick first try: skip Tab 2, choose <i>No potential map</i> on Tab 3, run the calibration, then simulate the BAU scenario.</p>
+</section>
+<section>
+<h2>Why T0 matters</h2>
+<p>With three maps, the model is trained on T0-T1 and then predicts T2, which is compared with the real T2 map. This is the most convincing test. With only two maps, the plugin trains on 70% of the spatial blocks and tests on 30%; only the location of change is tested, and the report calls it limited validation.</p>
+</section>
+<section>
+<h2>Choosing potential maps</h2>
+<table><tr><th>Option</th><th>Suits</th><th>What you need</th></tr><tr><td>No potential map</td><td>A first look, limited data</td><td>Nothing. Change grows from its neighbours.</td></tr><tr><td>Multi-criteria (fuzzy + WLC/AHP)</td><td>Expert judgement, and weights you must be able to explain</td><td>Factors and weights by class. <i>Suggest from Data</i> gives a starting point; AHP checks consistency (CR &lt; 0.10).</td></tr><tr><td>Machine learning</td><td>Many factors with non-linear effects</td><td>Factors. The plugin trains and checks the model with spatial block cross-validation.</td></tr></table><p>In all three, the quantity of change still comes from the Markov chain or your area targets. Without scikit-learn, Random Forest, MLP and logistic regression still run on the plugin's built-in engine.</p>
+</section>
+<section>
+<h2>Reading the calibration</h2>
+<ul><li><b>Figure of Merit</b> assesses the accuracy of change and is the main measure. Small values are normal where little changes.</li><li><b>Quantity and Allocation Disagreement</b> separate wrong amounts from wrong locations.</li><li><b>Overall accuracy and Kappa</b> are easily high because most cells do not change. Compare them with the no-change model.</li><li><b>Fuzzy similarity</b> tolerates errors of a few cells; values that rise quickly mean the location is only slightly off.</li><li>Below threshold? Add factors, change the filter or neighbourhood weight, or tick the parameter search. <i>Continue Anyway</i> is available and recorded in the report.</li><li>Changing model parameters after a calibration locks the simulation again.</li></ul>
+</section>
+<section>
+<h2>Scenarios</h2>
+<p>New scenarios are neutral. You enter the values for your case, and the report states them as assumptions. <i>Load Example</i> loads illustrative numbers from the specification.</p><table><tr><th>Setting</th><th>Meaning</th></tr><tr><td>Trend</td><td>Follows the historical rate. Demand that falls in forbidden areas is not moved elsewhere, so constraints really reduce change.</td></tr><tr><td>Target</td><td>Listed classes reach the area entered; others only make room.</td></tr><tr><td>Hybrid</td><td>Listed classes reach the area entered; others follow the trend.</td></tr><tr><td>Multiplier M</td><td>Scales the historical transition probabilities. 0.5 means half.</td></tr><tr><td>Plan weight, prohibition</td><td>Steers change to conforming zones, or forbids non-conforming change.</td></tr><tr><td>Attractor</td><td>Raises potential around planned infrastructure from its opening year.</td></tr></table>
+</section>
+<section>
+<h2>Spatial plan and hazard zones</h2>
+<p>Read zones from a field of the zoning layer. The plugin suggests conforming classes from the zone names; <b>you must check these suggestions</b>. The result map marks conforming cells, deviations, and new built-up cells in hazard zones.</p>
+</section>
+<section>
+<h2>Class conversion matrix</h2><p>The matrix on Tab 2 sets which changes may happen: 1 = allowed, 0 = forbidden. Rows are the original class, columns the new class. It does not depend on the analysis on Tab 1.</p><ul><li>Double-click a cell to switch it, or select a cell and type 0 or 1.</li><li><i>Built-up Irreversible</i> forbids built-up land from changing to other classes. <i>Allow All</i> sets every cell to 1.</li><li>The amount of change still comes from the Markov chain. A forbidden change gets probability 0, so that land stays in its original class.</li><li>Bans apply to calibration and simulation. If you change them after a calibration, the calibration must be repeated.</li></ul>
+<h2>Animation</h2><p>On Tab 5, choose simulation results and click <i>Create Animation</i>. Simulation results contain the observed maps and the predicted years; change-analysis results contain observed maps only.</p><table><tr><th>Setting</th><th>Meaning</th></tr><tr><td>From year, to year</td><td>Range of maps to include. Untick a year in the table to skip it.</td></tr><tr><td>Add maps of other years</td><td>Land cover maps with the same class codes. The year is read from the file name.</td></tr><tr><td>Delay time</td><td>Time each map is shown, in 1/100 second. 100 = 1 second. It can differ per year.</td></tr><tr><td>Loop count</td><td>Number of times the animation plays. 0 = forever.</td></tr><tr><td>Crossfade</td><td>In-between images from one year to the next. Blended colours are not land cover classes.</td></tr><tr><td>Output format</td><td>GIF, APNG and WebP are animated. PNG per year and PNG sheet are still images.</td></tr></table>
+<h2>Earth Engine and OSM downloads</h2>
+<ul><li>Earth Engine uses your own Google Cloud project. Create a project, enable the Earth Engine API, register the project, then enter its ID and click <i>Sign in to Google</i>. Install <code>earthengine-api</code> from <i>About</i>.</li><li>Use the same land cover source for all years. ESA WorldCover 2020 and 2021 use different algorithms, so their difference is not land change.</li><li>Maps for two or three years fill Tab 1 directly; DEM, population, night lights and OSM layers become factors on Tab 2.</li><li>OSM layers are always downloaded for the land cover map on Tab 1. If you change to a map of another area, download the OSM layers again.</li><li>If the OSM server refuses a request, wait at least 30 seconds before trying again.</li></ul>
+</section>
+<section>
+<h2>Report and AI</h2>
+<ul><li>The full report is built without AI. The reference list contains only methods and data that were used.</li><li>AI is optional (Claude, Gemini, ChatGPT) with your own API key. Only aggregate numbers, names and the instructions you write are sent; see <i>Preview Prompt and Data</i>.</li><li><i>Instructions for the AI</i> controls the narrative: focus, depth, length, tone, extra topics, bullets or sub-headings. The AI may use facts and numbers you write there, and the report counts them as numbers from the author. The AI still must not invent numbers or hide low accuracy. Instructions are saved with the project.</li><li>Numbers in the AI narrative are checked against the data. Numbers that are not found are listed in an appendix. You still need to read the text.</li><li>API keys are stored encrypted in the QGIS authentication manager and never written to the project file.</li></ul>
+</section>
+<section>
+<h2>Output folder</h2>
+<p><code>runs/&lt;time&gt;_analysis</code>, <code>_calibration</code> and <code>_simulation_&lt;year&gt;</code> each contain <code>maps</code> or <code>harmonized</code>, <code>charts</code>, <code>tables</code>, <code>summary.json</code>, <code>run_config.json</code> and <code>run.log</code>. Downloads are in <code>downloads</code>, reports in <code>reports</code>.</p>
+</section>
+<section>
+<h2>If it is slow</h2>
+<ul><li>Use a larger cell size on Tab 1 (e.g. 10 m to 30 m); processing time follows the number of cells.</li><li>Use fewer trees, or logistic regression or MLP while experimenting.</li><li>Keep Monte Carlo off until the other settings are right.</li><li>Install scikit-learn; its Random Forest is several times faster.</li></ul>
+</section>
+</main>
+<footer>Design by Irland Fardani @2026</footer>
+</body>
+</html>

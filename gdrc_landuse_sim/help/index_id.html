@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>GDRC Landuse/Landcover Prediction</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #F4F7FB; color: #1F2933; margin: 0; line-height: 1.5; }
+  header { background: #0F294A; color: #fff; padding: 18px 28px; display: flex; align-items: center; gap: 16px; }
+  header img { height: 56px; } header h1 { margin: 0; font-size: 22px; } header p { margin: 2px 0 0; color: #C9D6E8; font-size: 13px; }
+  main { max-width: 900px; margin: 20px auto; padding: 0 20px 40px; }
+  section { background: #fff; border: 1px solid #D0D7DE; border-radius: 8px; padding: 14px 20px; margin-bottom: 14px; }
+  h2 { color: #0F294A; font-size: 17px; margin: 4px 0 8px; } h3 { color: #1E56A0; font-size: 14.5px; margin: 14px 0 4px; }
+  code { background: #EAF1FA; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; } th { background: #0F294A; color: #fff; text-align: left; } th, td { padding: 5px 8px; border-bottom: 1px solid #D0D7DE; vertical-align: top; }
+  footer { text-align: center; color: #0F294A; font-style: italic; font-weight: 600; padding: 12px; }
+</style>
+</head>
+<body>
+<header><img src="../resources/logo_badge.png" alt="GDRC"><div><h1>GDRC Landuse/Landcover Prediction</h1><p>Panduan penggunaan</p></div></header>
+<main>
+<section>
+<h2>Alur singkat</h2>
+<ol><li><b>Tab 1 Data.</b> Pilih peta T1 dan T2 (wajib) dan T0 (disarankan), isi tahun, legenda, dan folder keluaran, lalu <i>Jalankan Analisis Perubahan</i>. Belum punya peta? Klik <i>Unduh dari Earth Engine</i>.</li><li><b>Tab 2 Faktor.</b> Tambah faktor pendorong, pembatas kawasan, matriks konversi, serta RTRW dan KRB bila ada.</li><li><b>Tab 3 Model.</b> Pilih cara menyusun peta potensi, lalu <i>Jalankan Kalibrasi</i>. Tinjau hasilnya dan pilih lanjut.</li><li><b>Tab 4 Simulasi.</b> Isi tahun target dan skenario, lalu <i>Jalankan Simulasi</i>.</li><li><b>Tab 5 Hasil.</b> Lihat peta, grafik, tabel, dan animasi GIF.</li><li><b>Tab 6 Laporan.</b> Buat laporan Word dan Markdown.</li></ol><p>Tombol <i>Berikutnya</i> di bagian bawah aktif bila syarat tab yang sedang dibuka sudah terpenuhi; syarat yang kurang tertulis di sebelahnya. Judul tab tetap dapat diklik kapan saja.</p><p>Percobaan pertama yang cepat: lewati Tab 2, pilih <i>Tanpa peta potensi</i> di Tab 3, jalankan kalibrasi, lalu simulasi dengan skenario BAU.</p>
+</section>
+<section>
+<h2>Mengapa T0 penting</h2>
+<p>Dengan tiga peta, model dilatih pada T0-T1 lalu memprediksi T2. Hasilnya dibandingkan dengan peta T2 yang sebenarnya. Ini uji yang paling meyakinkan. Dengan dua peta saja, plugin memakai 70% blok wilayah untuk melatih dan 30% untuk menguji; yang teruji hanya lokasi perubahan, dan laporan menyebutnya validasi terbatas.</p>
+</section>
+<section>
+<h2>Memilih peta potensi</h2>
+<table><tr><th>Pilihan</th><th>Cocok bila</th><th>Yang perlu disiapkan</th></tr><tr><td>Tanpa peta potensi</td><td>Gambaran awal, data terbatas</td><td>Tidak ada. Perubahan tumbuh dari tetangga.</td></tr><tr><td>Multikriteria (fuzzy + WLC/AHP)</td><td>Ada pertimbangan ahli dan alasan bobot harus dapat dijelaskan</td><td>Faktor dan bobot per kelas. Tombol <i>Sarankan dari Data</i> memberi titik awal; AHP memeriksa konsistensi (CR &lt; 0,10).</td></tr><tr><td>Machine learning</td><td>Banyak faktor dan hubungannya tidak linear</td><td>Faktor. Plugin melatih dan memeriksa modelnya dengan validasi silang blok spasial.</td></tr></table><p>Kuantitas perubahan pada ketiganya tetap berasal dari rantai Markov atau target luas Anda. Tanpa scikit-learn, Random Forest, MLP, dan regresi logistik tetap berjalan dengan mesin bawaan plugin.</p>
+</section>
+<section>
+<h2>Membaca hasil kalibrasi</h2>
+<ul><li><b>Figure of Merit</b> menilai ketepatan perubahan. Inilah ukuran utama. Nilainya wajar kecil bila wilayah jarang berubah.</li><li><b>Quantity dan Allocation Disagreement</b> memisahkan salah jumlah dan salah lokasi.</li><li><b>Akurasi keseluruhan dan Kappa</b> mudah tinggi karena sebagian besar sel memang tidak berubah. Bandingkan dengan akurasi model tanpa perubahan.</li><li><b>Kesamaan fuzzy</b> menerima ketidaktepatan beberapa sel; nilai yang naik cepat berarti lokasinya hanya meleset sedikit.</li><li>Bila di bawah ambang: tambah faktor, ubah filter atau bobot ketetanggaan, atau centang pencarian parameter. <i>Tetap Lanjutkan</i> tersedia dan dicatat pada laporan.</li><li>Mengubah parameter model setelah kalibrasi akan mengunci simulasi lagi.</li></ul>
+</section>
+<section>
+<h2>Skenario</h2>
+<p>Skenario baru bersifat netral. Nilainya Anda isi sesuai studi kasus dan ditulis sebagai asumsi pada laporan. <i>Isi Contoh</i> memuat angka ilustrasi dari spesifikasi.</p><table><tr><th>Pengaturan</th><th>Arti</th></tr><tr><td>Tren</td><td>Mengikuti laju historis. Permintaan di kawasan terlarang tidak dipindahkan ke tempat lain, sehingga pembatas benar-benar mengurangi perubahan.</td></tr><tr><td>Target</td><td>Kelas bertarget mencapai luas yang diisi; kelas lain hanya memberi ruang.</td></tr><tr><td>Hybrid</td><td>Kelas bertarget mencapai luas yang diisi; kelas lain mengikuti tren.</td></tr><tr><td>Pengganda M</td><td>Mengalikan peluang transisi historis. 0,5 berarti setengahnya.</td></tr><tr><td>Bobot RTRW, larangan</td><td>Mengarahkan perubahan ke zona yang sesuai peruntukan, atau melarang yang tidak sesuai.</td></tr><tr><td>Penarik</td><td>Menaikkan potensi di sekitar rencana infrastruktur mulai tahun beroperasi.</td></tr></table>
+</section>
+<section>
+<h2>RTRW dan KRB</h2>
+<p>Baca zona dari kolom layer pola ruang. Plugin mengusulkan kelas yang sesuai dari nama zona; <b>usulan ini wajib diperiksa</b>. Peta hasil menandai sel yang sesuai, menyimpang, dan terbangun baru di zona rawan.</p>
+</section>
+<section>
+<h2>Matriks konversi antarkelas</h2><p>Matriks di Tab 2 menentukan perubahan yang boleh terjadi: 1 = boleh, 0 = dilarang. Baris adalah kelas asal, kolom adalah kelas tujuan. Isinya tidak bergantung pada analisis di Tab 1.</p><ul><li>Klik dua kali sebuah sel untuk menggantinya, atau pilih sel lalu ketik 0 atau 1.</li><li><i>Terbangun Tidak Kembali</i> melarang lahan terbangun berubah ke kelas lain. <i>Semua Boleh</i> mengisi semua sel dengan 1.</li><li>Jumlah perubahan tetap dihitung dari rantai Markov. Perubahan yang dilarang peluangnya menjadi 0, sehingga lahannya tetap di kelas asal.</li><li>Larangan berlaku untuk kalibrasi dan simulasi. Mengubahnya setelah kalibrasi berarti kalibrasi perlu diulang.</li></ul>
+<h2>Animasi</h2><p>Di Tab 5, pilih hasil simulasi lalu klik <i>Buat Animasi</i>. Hasil simulasi memuat peta data dan tahun prediksi; hasil analisis perubahan hanya memuat peta data.</p><table><tr><th>Pengaturan</th><th>Arti</th></tr><tr><td>Dari tahun, sampai</td><td>Rentang peta yang dimasukkan. Hapus centang di tabel untuk melewati satu tahun.</td></tr><tr><td>Tambah peta tahun lain</td><td>Peta tutupan lahan dengan kode kelas yang sama. Tahun dibaca dari nama berkas.</td></tr><tr><td>Delay time</td><td>Lama tampil setiap peta dalam 1/100 detik. 100 = 1 detik. Dapat berbeda tiap tahun.</td></tr><tr><td>Loop count</td><td>Berapa kali animasi diputar. 0 = terus-menerus.</td></tr><tr><td>Transisi memudar</td><td>Gambar peralihan antartahun. Warna campurannya bukan kelas lahan.</td></tr><tr><td>Format keluaran</td><td>GIF, APNG, dan WebP bergerak. PNG per tahun dan PNG satu lembar adalah gambar diam.</td></tr></table>
+<h2>Unduhan Earth Engine dan OSM</h2>
+<ul><li>Earth Engine memakai proyek Google Cloud Anda sendiri. Buat proyek, aktifkan Earth Engine API, daftarkan proyeknya, lalu isi ID proyek dan klik <i>Masuk ke Google</i>. Pustaka <code>earthengine-api</code> dipasang lewat <i>Tentang</i>.</li><li>Pakai satu sumber tutupan lahan yang sama untuk semua tahun. ESA WorldCover 2020 dan 2021 memakai algoritma berbeda, sehingga selisihnya bukan perubahan lahan.</li><li>Peta 2 atau 3 tahun langsung mengisi Tab 1; DEM, penduduk, cahaya malam, dan lapisan OSM menjadi faktor di Tab 2.</li><li>Lapisan OSM selalu diunduh untuk peta tutupan lahan di Tab 1. Bila peta diganti ke wilayah lain, unduh ulang lapisan OSM-nya.</li><li>Bila server OSM menolak, tunggu setidaknya 30 detik sebelum mencoba lagi.</li></ul>
+</section>
+<section>
+<h2>Laporan dan AI</h2>
+<ul><li>Laporan lengkap tersusun tanpa AI. Daftar pustaka hanya memuat metode dan data yang dipakai.</li><li>AI bersifat opsional (Claude, Gemini, ChatGPT) dengan kunci API Anda. Yang dikirim hanya angka agregat dan nama, serta perintah yang Anda tulis; lihat lewat <i>Lihat Prompt dan Data</i>.</li><li>Kotak <i>Perintah untuk AI</i> mengatur isi narasi: fokus, kedalaman, panjang, gaya bahasa, topik tambahan, butir, atau subjudul. Fakta dan angka yang Anda tulis di sana boleh dipakai AI, dan pada laporan dihitung sebagai angka dari penyusun. AI tetap dilarang mengarang angka atau menyembunyikan akurasi yang rendah. Perintah tersimpan bersama proyek.</li><li>Angka pada narasi AI diperiksa terhadap data. Angka yang tidak ditemukan dicantumkan pada lampiran. Kalimatnya tetap perlu Anda baca.</li><li>Kunci API disimpan terenkripsi di pengelola autentikasi QGIS dan tidak masuk ke berkas proyek.</li></ul>
+</section>
+<section>
+<h2>Folder keluaran</h2>
+<p><code>runs/&lt;waktu&gt;_analysis</code>, <code>_calibration</code>, dan <code>_simulation_&lt;tahun&gt;</code> masing-masing berisi <code>maps</code> atau <code>harmonized</code>, <code>charts</code>, <code>tables</code>, <code>summary.json</code>, <code>run_config.json</code>, dan <code>run.log</code>. Unduhan ada di <code>downloads</code>, laporan di <code>reports</code>.</p>
+</section>
+<section>
+<h2>Bila terasa lambat</h2>
+<ul><li>Perbesar ukuran sel di Tab 1 (mis. 10 m menjadi 30 m); waktu proses sebanding dengan jumlah sel.</li><li>Kurangi jumlah pohon, atau pakai regresi logistik atau MLP untuk percobaan.</li><li>Matikan Monte Carlo sampai pengaturan lain sudah pas.</li><li>Pasang scikit-learn; Random Forest-nya beberapa kali lebih cepat.</li></ul>
+</section>
+</main>
+<footer>Design by Irland Fardani @2026</footer>
+</body>
+</html>
