@@ -1,7 +1,7 @@
 """Kebutuhan lahan (kuantitas) per langkah waktu sebagai matriks transisi sel (spesifikasi 3.5 dan 4.3).
 
-Trend   : D = S . P^r (rantai Markov). Permintaan yang jatuh di kawasan terlarang tidak dialihkan,
-          sehingga pembatas benar-benar mengurangi perubahan dan kekurangannya dilaporkan.
+Trend   : D = S . P^r (rantai Markov). Permintaan yang tertahan pembatas kawasan dialokasikan ke
+          sel lain yang masih boleh berubah; kekurangannya dilaporkan bila sel tersebut habis.
 Target  : kelas bertarget mencapai luas target; kelas lain hanya berubah untuk memberi ruang.
 Hybrid  : kelas bertarget mencapai luas target; kelas lain tetap mengikuti tren Markov.
 Target dan Hybrid memakai Iterative Proportional Fitting (Deming & Stephan, 1940), yaitu matriks
